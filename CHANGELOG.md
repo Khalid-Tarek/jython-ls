@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- CI and release workflows use `actions/setup-java@v5` (v4 is deprecated).
+
 ## [0.1.0] - 2026-12-03
 
 ### Changed
