@@ -1,0 +1,11 @@
+build/
+.gradle/
+*.class
+.idea/
+out/
+tmp/
+
+clients/vscode/node_modules/
+clients/vscode/out/
+clients/vscode/server/
+*.vsix

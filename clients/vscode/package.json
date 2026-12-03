@@ -1,0 +1,35 @@
+{
+  "name": "jython-ls",
+  "displayName": "Jython Language Server",
+  "description": "Jython 2.7 language features and Java interop for Python files.",
+  "version": "0.1.0",
+  "publisher": "jython-ls",
+  "license": "Apache-2.0",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Programming Languages"],
+  "activationEvents": ["onLanguage:python"],
+  "main": "./out/extension.js",
+  "icon": "icon.png",
+  "contributes": {
+    "commands": [
+      { "command": "jythonls.restart", "title": "Jython: Restart Language Server" },
+      { "command": "jythonls.showLog", "title": "Jython: Show Language Server Log" }
+    ],
+    "configuration": {
+      "title": "Jython Language Server",
+      "properties": {
+        "jythonls.java.home": { "type": "string", "default": "", "description": "Java 17+ home used to run the language server." },
+        "jythonls.server.jar": { "type": "string", "default": "", "description": "Override the bundled language server jar." },
+        "jythonls.include": { "type": "array", "items": { "type": "string" }, "default": ["**/*.py"], "description": "Workspace-relative Python file globs handled by jython-ls." },
+        "jythonls.classpath": { "type": "array", "items": { "type": "string" }, "default": [], "description": "Jars and class folders visible to Jython scripts." },
+        "jythonls.docPaths": { "type": "array", "items": { "type": "string" }, "default": [], "description": "Javadoc sources for hover and completion: -sources.jar, src.zip, source folders, -javadoc.jar, Javadoc HTML zips or folders." },
+        "jythonls.jythonHome": { "type": "string", "default": "", "description": "Jython home folder or standalone jar." },
+        "jythonls.globals": { "type": ["object", "array"], "default": {}, "description": "Injected globals mapped to Java type names, or a list of untyped names." },
+        "jythonls.hints": { "type": "boolean", "default": true, "description": "Show unused-code diagnostics and parameter hints." }
+      }
+    }
+  },
+  "scripts": { "compile": "tsc -p .", "test": "node test/smoke.mjs" },
+  "dependencies": { "vscode-languageclient": "^9.0.1" },
+  "devDependencies": { "@types/node": "^24.0.0", "@types/vscode": "^1.85.0", "typescript": "^5.9.0", "vscode-jsonrpc": "^8.2.1", "@vscode/vsce": "^3.2.1" }
+}

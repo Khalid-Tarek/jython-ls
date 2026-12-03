@@ -1,0 +1,6 @@
+package jythonls.core.types;
+
+public enum TypeKind {
+    UNKNOWN, JAVA_PACKAGE, JAVA_CLASS, JAVA_INSTANCE, JAVA_ARRAY,
+    PY_MODULE, PY_CLASS, PY_INSTANCE, PY_FUNCTION, NONE, UNION
+}
